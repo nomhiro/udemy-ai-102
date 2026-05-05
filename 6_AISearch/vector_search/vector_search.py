@@ -3,15 +3,18 @@ from azure.core.credentials import AzureKeyCredential
 from azure.search.documents import SearchClient
 from azure.search.documents.models import VectorizedQuery
 from openai import AzureOpenAI   # 追加
+from dotenv import load_dotenv
 import uuid
 import json
 
-SEARCH_ENDPOINT = os.environ["SEARCH_ENDPOINT"]
-SEARCH_KEY = os.environ["SEARCH_KEY"]
+load_dotenv()
+
+SEARCH_ENDPOINT = os.getenv("SEARCH_ENDPOINT")
+SEARCH_KEY = os.getenv("SEARCH_KEY")
 index_name = "docs-sample-vectorindex"   # インデックス名を変更
 
-AOAI_ENDPOINT = os.environ["AOAI_ENDPOINT"]   # 追加
-AOAI_KEY = os.environ["AOAI_KEY"]   # 追加
+AOAI_ENDPOINT = os.getenv("AOAI_ENDPOINT")   # 追加
+AOAI_KEY = os.getenv("AOAI_KEY")   # 追加
 aoai_api_version = "2024-06-01"
 embedding_model_name = "text-embedding-3-large"  # 追加
 

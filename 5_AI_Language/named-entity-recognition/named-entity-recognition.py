@@ -2,6 +2,9 @@ import os
 import json
 from azure.ai.textanalytics import TextAnalyticsClient
 from azure.core.credentials import AzureKeyCredential
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # 環境変数からキーとエンドポイントを取得
 language_endpoint = os.getenv("LANGUAGE_ENDPOINT")

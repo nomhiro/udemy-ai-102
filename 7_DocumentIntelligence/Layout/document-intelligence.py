@@ -2,6 +2,9 @@ import os
 import json
 from azure.core.credentials import AzureKeyCredential
 from azure.ai.documentintelligence import DocumentIntelligenceClient
+from dotenv import load_dotenv
+
+load_dotenv()
 
 DI_ENDPOINT = os.getenv("DI_ENDPOINT")
 DI_KEY = os.getenv("DI_KEY")

@@ -1,6 +1,9 @@
 import os
 from pydub import AudioSegment
 import azure.cognitiveservices.speech as speechsdk
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # m4aファイルをwavファイルに変換
 audio = AudioSegment.from_file("./audio_sample.m4a", format="m4a")

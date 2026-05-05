@@ -1,5 +1,8 @@
 import os
 import requests
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # 環境変数からAPIキーとエンドポイントを取得
 api_key = os.getenv('VISION_KEY')
