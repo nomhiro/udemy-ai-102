@@ -1,13 +1,16 @@
 import os
 from pydub import AudioSegment
 import azure.cognitiveservices.speech as speechsdk
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # Convert m4a to wav
 audio = AudioSegment.from_file("audio_sample.m4a", format="m4a")
 audio.export("./audio_sample.wav", format="wav")
 
-SPEECH_KEY = os.environ.get('SPEECH_KEY')
-SPEECH_REGION = os.environ.get('SPEECH_REGION')
+SPEECH_KEY = os.getenv('SPEECH_KEY')
+SPEECH_REGION = os.getenv('SPEECH_REGION')
 
 try:
     # SpeechConfigを作成

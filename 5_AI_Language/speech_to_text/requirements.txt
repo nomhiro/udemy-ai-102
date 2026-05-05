@@ -1,0 +1,4 @@
+azure-core
+azure-cognitiveservices-speech
+pydub
+python-dotenv

@@ -1,2 +1,3 @@
 azure-search-documents
 azure-identity
+python-dotenv

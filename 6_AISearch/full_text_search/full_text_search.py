@@ -8,11 +8,14 @@ from azure.search.documents.indexes.models import (
     SearchableField,
     SearchIndex
 )
+from dotenv import load_dotenv
 import uuid
 import json
 
-SEARCH_ENDPOINT = os.environ["SEARCH_ENDPOINT"]
-SEARCH_KEY = os.environ["SEARCH_KEY"]
+load_dotenv()
+
+SEARCH_ENDPOINT = os.getenv("SEARCH_ENDPOINT")
+SEARCH_KEY = os.getenv("SEARCH_KEY")
 index_name = "docs-sample"
 
 credential = AzureKeyCredential(SEARCH_KEY)

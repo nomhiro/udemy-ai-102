@@ -1,13 +1,16 @@
 import requests, uuid, json
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # Add your key and endpoint
-key = os.environ['TRANSLATOR_KEY']
+key = os.getenv('TRANSLATOR_KEY')
 endpoint = "https://api.cognitive.microsofttranslator.com"
 
 # location, also known as region.
 # required if you're using a multi-service or regional (not global) resource. It can be found in the Azure portal on the Keys and Endpoint page.
-location = os.environ['TRANSLATOR_REGION']
+location = os.getenv('TRANSLATOR_REGION')
 
 path = '/translate'
 constructed_url = endpoint + path
